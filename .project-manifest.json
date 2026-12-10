@@ -1,0 +1,434 @@
+{
+  "name": "solo-0194-haar-budget",
+  "project_shape": "library",
+  "modules": [
+    {
+      "id": "average",
+      "path": "haarbudget/average.py",
+      "responsibility": "实现 `global_average` 对应的运算。",
+      "entries": [
+        "global_average"
+      ]
+    },
+    {
+      "id": "band_energy",
+      "path": "haarbudget/band_energy.py",
+      "responsibility": "实现 `band_energy` 对应的运算。",
+      "entries": [
+        "band_energy"
+      ]
+    },
+    {
+      "id": "bitplane",
+      "path": "haarbudget/bitplane.py",
+      "responsibility": "实现 `band_at` 对应的运算。",
+      "entries": [
+        "band_at"
+      ]
+    },
+    {
+      "id": "certificate",
+      "path": "haarbudget/certificate.py",
+      "responsibility": "实现 `verify` 对应的运算。",
+      "entries": [
+        "verify"
+      ]
+    },
+    {
+      "id": "colpass",
+      "path": "haarbudget/colpass.py",
+      "responsibility": "实现 `columns` 对应的运算。",
+      "entries": [
+        "columns"
+      ]
+    },
+    {
+      "id": "compress",
+      "path": "haarbudget/compress.py",
+      "responsibility": "实现 `compress` 对应的运算。",
+      "entries": [
+        "compress"
+      ]
+    },
+    {
+      "id": "coordinates",
+      "path": "haarbudget/coordinates.py",
+      "responsibility": "实现 `entries` 对应的运算。",
+      "entries": [
+        "entries"
+      ]
+    },
+    {
+      "id": "dimensions",
+      "path": "haarbudget/dimensions.py",
+      "responsibility": "实现 `power_of_two`、`matrix` 对应的运算。",
+      "entries": [
+        "power_of_two",
+        "matrix"
+      ]
+    },
+    {
+      "id": "energy",
+      "path": "haarbudget/energy.py",
+      "responsibility": "实现 `energy` 对应的运算。",
+      "entries": [
+        "energy"
+      ]
+    },
+    {
+      "id": "footprint",
+      "path": "haarbudget/footprint.py",
+      "responsibility": "实现 `replacements` 对应的运算。",
+      "entries": [
+        "replacements"
+      ]
+    },
+    {
+      "id": "forward",
+      "path": "haarbudget/forward.py",
+      "responsibility": "实现 `transform` 对应的运算。",
+      "entries": [
+        "transform"
+      ]
+    },
+    {
+      "id": "inverse",
+      "path": "haarbudget/inverse.py",
+      "responsibility": "实现 `invert` 对应的运算。",
+      "entries": [
+        "invert"
+      ]
+    },
+    {
+      "id": "levels",
+      "path": "haarbudget/levels.py",
+      "responsibility": "实现 `levels` 对应的运算。",
+      "entries": [
+        "levels"
+      ]
+    },
+    {
+      "id": "line",
+      "path": "haarbudget/line.py",
+      "responsibility": "实现 `forward`、`backward` 对应的运算。",
+      "entries": [
+        "forward",
+        "backward"
+      ]
+    },
+    {
+      "id": "mse",
+      "path": "haarbudget/mse.py",
+      "responsibility": "实现 `error` 对应的运算。",
+      "entries": [
+        "error"
+      ]
+    },
+    {
+      "id": "ordering",
+      "path": "haarbudget/ordering.py",
+      "responsibility": "实现 `by_importance` 对应的运算。",
+      "entries": [
+        "by_importance"
+      ]
+    },
+    {
+      "id": "packet",
+      "path": "haarbudget/packet.py",
+      "responsibility": "实现 `Packet` 对应的运算。",
+      "entries": [
+        "Packet"
+      ]
+    },
+    {
+      "id": "pair",
+      "path": "haarbudget/pair.py",
+      "responsibility": "实现 `split`、`join` 对应的运算。",
+      "entries": [
+        "split",
+        "join"
+      ]
+    },
+    {
+      "id": "per_band",
+      "path": "haarbudget/per_band.py",
+      "responsibility": "实现 `slots` 对应的运算。",
+      "entries": [
+        "slots"
+      ]
+    },
+    {
+      "id": "progressive",
+      "path": "haarbudget/progressive.py",
+      "responsibility": "实现 `progressive` 对应的运算。",
+      "entries": [
+        "progressive"
+      ]
+    },
+    {
+      "id": "quota",
+      "path": "haarbudget/quota.py",
+      "responsibility": "实现 `budget_for` 对应的运算。",
+      "entries": [
+        "budget_for"
+      ]
+    },
+    {
+      "id": "rate",
+      "path": "haarbudget/rate.py",
+      "responsibility": "实现 `payload_items` 对应的运算。",
+      "entries": [
+        "payload_items"
+      ]
+    },
+    {
+      "id": "rectangular",
+      "path": "haarbudget/rectangular.py",
+      "responsibility": "实现 `transpose` 对应的运算。",
+      "entries": [
+        "transpose"
+      ]
+    },
+    {
+      "id": "repetition",
+      "path": "haarbudget/repetition.py",
+      "responsibility": "实现 `constant` 对应的运算。",
+      "entries": [
+        "constant"
+      ]
+    },
+    {
+      "id": "rowpass",
+      "path": "haarbudget/rowpass.py",
+      "responsibility": "实现 `rows` 对应的运算。",
+      "entries": [
+        "rows"
+      ]
+    },
+    {
+      "id": "signals",
+      "path": "haarbudget/signals.py",
+      "responsibility": "实现 `alternating` 对应的运算。",
+      "entries": [
+        "alternating"
+      ]
+    },
+    {
+      "id": "threshold",
+      "path": "haarbudget/threshold.py",
+      "responsibility": "实现 `truncate` 对应的运算。",
+      "entries": [
+        "truncate"
+      ]
+    },
+    {
+      "id": "unpack",
+      "path": "haarbudget/unpack.py",
+      "responsibility": "实现 `decompress` 对应的运算。",
+      "entries": [
+        "decompress"
+      ]
+    },
+    {
+      "id": "update",
+      "path": "haarbudget/update.py",
+      "responsibility": "实现 `apply` 对应的运算。",
+      "entries": [
+        "apply"
+      ]
+    },
+    {
+      "id": "update_check",
+      "path": "haarbudget/update_check.py",
+      "responsibility": "实现 `update_check` 对应的运算。",
+      "entries": [
+        "update_check"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "transform",
+      "name": "非方形偶数幂矩阵各层分解和逆变换",
+      "entry": "haarbudget.demo:transform",
+      "success": "非方形偶数幂矩阵各层分解和逆变换",
+      "failure": "示例断言失败或未按合同报告边界情况",
+      "verification": "python3 -m haarbudget.demo transform",
+      "steps": [
+        "载入该工作流的固定样例",
+        "调用算法并核对输出及边界结果"
+      ],
+      "module_ids": [
+        "colpass",
+        "dimensions",
+        "forward",
+        "inverse",
+        "levels",
+        "line",
+        "mse",
+        "pair",
+        "rectangular",
+        "rowpass"
+      ]
+    },
+    {
+      "id": "budget",
+      "name": "限量选择全局细节系数与稳定并列",
+      "entry": "haarbudget.demo:budget",
+      "success": "限量选择全局细节系数与稳定并列",
+      "failure": "示例断言失败或未按合同报告边界情况",
+      "verification": "python3 -m haarbudget.demo budget",
+      "steps": [
+        "载入该工作流的固定样例",
+        "调用算法并核对输出及边界结果"
+      ],
+      "module_ids": [
+        "average",
+        "bitplane",
+        "colpass",
+        "compress",
+        "coordinates",
+        "dimensions",
+        "forward",
+        "levels",
+        "line",
+        "ordering",
+        "packet",
+        "pair",
+        "per_band",
+        "rate",
+        "repetition",
+        "rowpass",
+        "threshold"
+      ]
+    },
+    {
+      "id": "energy",
+      "name": "核对正交域系数损失与像素域误差",
+      "entry": "haarbudget.demo:energy",
+      "success": "核对正交域系数损失与像素域误差",
+      "failure": "示例断言失败或未按合同报告边界情况",
+      "verification": "python3 -m haarbudget.demo energy",
+      "steps": [
+        "载入该工作流的固定样例",
+        "调用算法并核对输出及边界结果"
+      ],
+      "module_ids": [
+        "band_energy",
+        "bitplane",
+        "certificate",
+        "colpass",
+        "compress",
+        "coordinates",
+        "dimensions",
+        "energy",
+        "forward",
+        "inverse",
+        "levels",
+        "line",
+        "mse",
+        "ordering",
+        "packet",
+        "pair",
+        "rowpass",
+        "threshold",
+        "unpack"
+      ]
+    },
+    {
+      "id": "progressive",
+      "name": "按系数优先顺序逐步细化还原",
+      "entry": "haarbudget.demo:progressive",
+      "success": "按系数优先顺序逐步细化还原",
+      "failure": "示例断言失败或未按合同报告边界情况",
+      "verification": "python3 -m haarbudget.demo progressive",
+      "steps": [
+        "载入该工作流的固定样例",
+        "调用算法并核对输出及边界结果"
+      ],
+      "module_ids": [
+        "certificate",
+        "colpass",
+        "coordinates",
+        "dimensions",
+        "forward",
+        "inverse",
+        "levels",
+        "line",
+        "mse",
+        "ordering",
+        "packet",
+        "pair",
+        "progressive",
+        "quota",
+        "rowpass",
+        "threshold",
+        "unpack"
+      ]
+    },
+    {
+      "id": "signals",
+      "name": "同行差分和列差分在矩形中有可解释作用",
+      "entry": "haarbudget.demo:signals",
+      "success": "同行差分和列差分在矩形中有可解释作用",
+      "failure": "示例断言失败或未按合同报告边界情况",
+      "verification": "python3 -m haarbudget.demo signals",
+      "steps": [
+        "载入该工作流的固定样例",
+        "调用算法并核对输出及边界结果"
+      ],
+      "module_ids": [
+        "band_energy",
+        "bitplane",
+        "colpass",
+        "coordinates",
+        "dimensions",
+        "forward",
+        "levels",
+        "line",
+        "pair",
+        "rowpass",
+        "signals"
+      ]
+    },
+    {
+      "id": "updates",
+      "name": "新矩阵与旧压缩重新比较需要更新的系数",
+      "entry": "haarbudget.demo:updates",
+      "success": "新矩阵与旧压缩重新比较需要更新的系数",
+      "failure": "示例断言失败或未按合同报告边界情况",
+      "verification": "python3 -m haarbudget.demo updates",
+      "steps": [
+        "载入该工作流的固定样例",
+        "调用算法并核对输出及边界结果"
+      ],
+      "module_ids": [
+        "colpass",
+        "compress",
+        "coordinates",
+        "dimensions",
+        "footprint",
+        "forward",
+        "levels",
+        "line",
+        "ordering",
+        "packet",
+        "pair",
+        "rowpass",
+        "threshold",
+        "update",
+        "update_check"
+      ]
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      "非方形偶数幂矩阵各层分解和逆变换",
+      "限量选择全局细节系数与稳定并列",
+      "核对正交域系数损失与像素域误差",
+      "按系数优先顺序逐步细化还原",
+      "同行差分和列差分在矩形中有可解释作用",
+      "新矩阵与旧压缩重新比较需要更新的系数"
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "project_shape": "library",
+  "language": "Python",
+  "runtime": "Python 3.11.2",
+  "source_extensions": [
+    ".py"
+  ],
+  "testing": "deferred",
+  "build_command": "python3 -m compileall -q haarbudget",
+  "workflow_checks": [
+    {
+      "workflow_id": "transform",
+      "command": "python3 -m haarbudget.demo transform"
+    },
+    {
+      "workflow_id": "budget",
+      "command": "python3 -m haarbudget.demo budget"
+    },
+    {
+      "workflow_id": "energy",
+      "command": "python3 -m haarbudget.demo energy"
+    },
+    {
+      "workflow_id": "progressive",
+      "command": "python3 -m haarbudget.demo progressive"
+    },
+    {
+      "workflow_id": "signals",
+      "command": "python3 -m haarbudget.demo signals"
+    },
+    {
+      "workflow_id": "updates",
+      "command": "python3 -m haarbudget.demo updates"
+    }
+  ]
+}
