@@ -244,6 +244,42 @@
       "entries": [
         "update_check"
       ]
+    },
+    {
+      "id": "band_budget",
+      "path": "haarbudget/band_budget.py",
+      "responsibility": "在细节带的配额范围内分配系数",
+      "entries": [
+        "band_budget"
+      ]
+    },
+    {
+      "id": "region",
+      "path": "haarbudget/region.py",
+      "responsibility": "按选定矩形恢复或裁剪基础系数载荷",
+      "entries": [
+        "region",
+        "crop_payload"
+      ]
+    },
+    {
+      "id": "spatial",
+      "path": "haarbudget/spatial.py",
+      "responsibility": "推导每个 Haar 系数的像素支持和符号",
+      "entries": [
+        "Tile",
+        "tile_map",
+        "coefficient_tile"
+      ]
+    },
+    {
+      "id": "tree_budget",
+      "path": "haarbudget/tree_budget.py",
+      "responsibility": "求带祖先依赖的树形背包",
+      "entries": [
+        "Node",
+        "tree_budget"
+      ]
     }
   ],
   "workflows": [
@@ -419,6 +455,131 @@
         "update",
         "update_check"
       ]
+    },
+    {
+      "id": "band_quotas",
+      "name": "满足分带上下限的最小能量损失",
+      "entry": "haarbudget.advanced_demo:band_quotas",
+      "success": "满足分带上下限的最小能量损失",
+      "failure": "全局按振幅排序会违反某些细节带最低质量保留",
+      "verification": "python3 -m haarbudget.demo band_quotas",
+      "steps": [
+        "校验带配额",
+        "保留必选系数",
+        "分配余量"
+      ],
+      "module_ids": [
+        "band_budget",
+        "bitplane",
+        "certificate",
+        "colpass",
+        "coordinates",
+        "dimensions",
+        "forward",
+        "inverse",
+        "levels",
+        "line",
+        "mse",
+        "packet",
+        "pair",
+        "per_band",
+        "rowpass",
+        "unpack"
+      ]
+    },
+    {
+      "id": "optimize_tree_bundles",
+      "name": "满足祖先支持依赖的树形背包",
+      "entry": "haarbudget.advanced_demo:optimize_tree_bundles",
+      "success": "满足祖先支持依赖的树形背包",
+      "failure": "按单个系数贪心会漏算补齐祖先的代价",
+      "verification": "python3 -m haarbudget.demo optimize_tree_bundles",
+      "steps": [
+        "构造依赖",
+        "合并子树预算",
+        "选最大保留能量"
+      ],
+      "module_ids": [
+        "certificate",
+        "colpass",
+        "coordinates",
+        "dimensions",
+        "forward",
+        "inverse",
+        "levels",
+        "line",
+        "mse",
+        "packet",
+        "pair",
+        "rowpass",
+        "spatial",
+        "tree_budget",
+        "unpack"
+      ]
+    },
+    {
+      "id": "reconstruct_region",
+      "name": "稀疏求和还原矩形像素",
+      "entry": "haarbudget.advanced_demo:reconstruct_region",
+      "success": "稀疏求和还原矩形像素",
+      "failure": "细节系数影响不止坐标对应的单个像素",
+      "verification": "python3 -m haarbudget.demo reconstruct_region",
+      "steps": [
+        "定位支持",
+        "截取交集",
+        "累积带符号贡献"
+      ],
+      "module_ids": [
+        "colpass",
+        "compress",
+        "coordinates",
+        "dimensions",
+        "forward",
+        "inverse",
+        "levels",
+        "line",
+        "ordering",
+        "packet",
+        "pair",
+        "region",
+        "rowpass",
+        "spatial",
+        "threshold",
+        "unpack"
+      ]
+    },
+    {
+      "id": "prune_disjoint_payload",
+      "name": "清除对目标区域无影响的系数",
+      "entry": "haarbudget.advanced_demo:prune_disjoint_payload",
+      "success": "清除对目标区域无影响的系数",
+      "failure": "粗细支持有重叠，不能按压缩矩阵坐标直接过滤",
+      "verification": "python3 -m haarbudget.demo prune_disjoint_payload",
+      "steps": [
+        "划定区域",
+        "剔除不相交项",
+        "保留能量账"
+      ],
+      "module_ids": [
+        "certificate",
+        "colpass",
+        "compress",
+        "coordinates",
+        "dimensions",
+        "forward",
+        "inverse",
+        "levels",
+        "line",
+        "mse",
+        "ordering",
+        "packet",
+        "pair",
+        "region",
+        "rowpass",
+        "spatial",
+        "threshold",
+        "unpack"
+      ]
     }
   ],
   "complexity": {
@@ -428,7 +589,11 @@
       "核对正交域系数损失与像素域误差",
       "按系数优先顺序逐步细化还原",
       "同行差分和列差分在矩形中有可解释作用",
-      "新矩阵与旧压缩重新比较需要更新的系数"
+      "新矩阵与旧压缩重新比较需要更新的系数",
+      "满足分带上下限的最小能量损失",
+      "满足祖先支持依赖的树形背包",
+      "稀疏求和还原矩形像素",
+      "清除对目标区域无影响的系数"
     ]
   }
 }

@@ -1,3 +1,9 @@
+from .advanced_demo import (
+    band_quotas,
+    optimize_tree_bundles,
+    reconstruct_region,
+    prune_disjoint_payload,
+)
 from math import isclose
 from .average import global_average
 from .band_energy import band_energy
@@ -52,6 +58,11 @@ def updates():
 
 
 WORKFLOWS = {
+    'band_quotas': band_quotas,
+    'optimize_tree_bundles': optimize_tree_bundles,
+    'reconstruct_region': reconstruct_region,
+    'prune_disjoint_payload': prune_disjoint_payload,
+
     'transform': transform,
     'budget': budget,
     'energy': energy,

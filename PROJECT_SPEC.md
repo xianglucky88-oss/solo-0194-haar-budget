@@ -36,3 +36,23 @@
 | `haarbudget/unpack.py` | 实现 `decompress` 对应的运算。 |
 | `haarbudget/update.py` | 实现 `apply` 对应的运算。 |
 | `haarbudget/update_check.py` | 实现 `update_check` 对应的运算。 |
+
+## Haar 系数依赖与区域恢复
+
+实现分带容量选择、树形祖先包选择、按支持域恢复矩形与压缩仅服务该区域的载荷。
+
+树形背包按预算保留状态，容量增加时计算代价也增加。区域限额覆盖零宽结果的行分配。
+
+| 已验证工作流 | 行为 |
+| --- | --- |
+| `python3 -m haarbudget.demo band_quotas` | 满足分带上下限的最小能量损失 |
+| `python3 -m haarbudget.demo optimize_tree_bundles` | 满足祖先支持依赖的树形背包 |
+| `python3 -m haarbudget.demo reconstruct_region` | 稀疏求和还原矩形像素 |
+| `python3 -m haarbudget.demo prune_disjoint_payload` | 清除对目标区域无影响的系数 |
+
+| 模块 | 职责 |
+| --- | --- |
+| `haarbudget/band_budget.py` | 在细节带的配额范围内分配系数 |
+| `haarbudget/tree_budget.py` | 求带祖先依赖的树形背包 |
+| `haarbudget/region.py` | 按选定矩形恢复或裁剪基础系数载荷 |
+| `haarbudget/spatial.py` | 推导每个 Haar 系数的像素支持和符号 |
